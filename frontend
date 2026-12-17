@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch Night</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#05070d;color:#e8eefc;font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.5}
+a{color:#7fb0ff}
+button,input,select{font-family:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #7fb0ff;outline-offset:2px}
+.page{min-height:100vh;background:radial-gradient(900px 420px at 78% -60px,rgba(37,99,235,.38),transparent 70%),#05070d}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+.brand{display:flex;align-items:center;gap:12px;font-family:Sora,sans-serif;font-weight:700;font-size:20px;letter-spacing:-.01em}
+.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#2563eb,#60a5fa);display:flex;align-items:center;justify-content:center}
+nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+nav a.link{color:#b7c4e0;text-decoration:none;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:12px;border:0;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:15px;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid #2f5fd0;color:#9cc2ff}
+.hero{padding:48px 0 36px;display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.pill{padding:6px 14px;border-radius:99px;border:1px solid #1f3a78;background:rgba(37,99,235,.12);color:#9cc2ff;font-size:13px;font-weight:600}
+h1{margin:0;font-family:Sora,sans-serif;font-weight:700;font-size:clamp(36px,6vw,60px);line-height:1.06;letter-spacing:-.025em;max-width:780px}
+.lead{margin:0;max-width:600px;font-size:18px;color:#b7c4e0}
+.search{display:flex;flex-wrap:wrap;gap:12px;width:100%;max-width:640px}
+.search .box{flex:1 1 320px;position:relative}
+.search input{width:100%;height:54px;padding:0 16px 0 46px;border-radius:14px;border:1px solid #243a6b;background:#0b1224;color:#e8eefc;font-size:16px}
+.search svg{position:absolute;left:16px;top:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:6px 0 16px}
+.chip{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid #243a6b;background:#0b1224;color:#c3d0ea;font-size:14px;font-weight:500;cursor:pointer}
+.chip.on{background:#2563eb;border-color:#2563eb;color:#fff}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-bottom:22px;border-bottom:1px solid #121b33;color:#9fb0d0;font-size:14px}
+.filters select{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #243a6b;background:#0b1224;color:#e8eefc;font-size:14px}
+.count{margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px;padding:26px 0 12px}
+.card{position:relative;border-radius:18px;border:1px solid #16213d;background:#0a1020;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-3px);border-color:#2f5fd0;box-shadow:0 10px 30px rgba(37,99,235,.25)}
+.poster{all:unset;cursor:pointer;display:block;position:relative;height:176px;overflow:hidden}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.poster .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,7,13,.85),rgba(5,7,13,0) 60%)}
+.poster .ico{position:absolute;right:14px;top:50px}
+.rating{position:absolute;left:14px;top:14px;padding:2px 9px;border-radius:7px;background:rgba(5,7,13,.62);font-size:12px;font-weight:600;color:#e8eefc}
+.ptitle{position:absolute;left:14px;right:104px;bottom:12px;font-family:Sora,sans-serif;font-weight:700;font-size:19px;line-height:1.15;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.ptitle.wp{right:14px}.nopic .ptitle.wp{right:104px}.hid{display:none}.nopic .hid{display:block}.poster:has(img) .shade{display:block}
+.heart{position:absolute;top:6px;right:6px;width:44px;height:44px;border-radius:99px;border:0;background:rgba(5,7,13,.55);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.body{padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px}
+.meta{font-size:13px;color:#8fb4f5;font-weight:500}
+.desc{font-size:14px;color:#b7c4e0;line-height:1.45}
+.rt{font-size:12px;color:#8da2cc;margin-top:2px}
+.more{display:flex;justify-content:center;padding:18px 0 40px}
+.empty{padding:60px 0;text-align:center;color:#9fb0d0}
+.how{padding:40px 0 130px}
+.how h2{margin:0 0 20px;font-family:Sora,sans-serif;font-size:28px;letter-spacing:-.01em}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.step{padding:22px;border-radius:18px;border:1px solid #16213d;background:#0a1020}
+.step b{font-family:Sora,sans-serif;color:#5b9bff;font-size:14px}
+.step h3{margin:6px 0;font-size:18px}
+.step p{margin:0;color:#b7c4e0}
+.credit{padding:0 0 120px;color:#8da2cc;font-size:12px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(5,7,13,.94);border-top:1px solid #16213d}
+.bar .wrap{padding:12px 32px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.bar .names{flex:1 1 200px;color:#9fb0d0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.overlay{position:fixed;inset:0;z-index:30;background:rgba(2,4,9,.7);display:none;justify-content:flex-end}
+.overlay.show{display:flex}
+.panel{width:440px;max-width:100%;height:100%;overflow-y:auto;background:#0a1020;border-left:1px solid #1f3a78}
+.phead{height:200px;position:relative;padding:20px;display:flex;align-items:flex-end;overflow:hidden}
+.phead img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.phead .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,7,13,.85),rgba(5,7,13,.1) 70%)}
+.phead .ico{position:absolute;right:24px;top:52px}
+.phead h2{position:relative;margin:0;max-width:260px;font-family:Sora,sans-serif;font-size:28px;line-height:1.1;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.pclose{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:99px;border:0;background:rgba(5,7,13,.6);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.pbody{padding:24px;display:flex;flex-direction:column;gap:16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{padding:4px 10px;border-radius:8px;background:#13203f;color:#b3d0ff;font-size:13px}
+.pbody p{margin:0;font-size:16px;color:#d4def5}
+.runtime{padding:14px 16px;border-radius:12px;background:#0d1730;border:1px solid #16213d;color:#b7c4e0;font-size:14px}
+@media (prefers-reduced-motion: reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="wrap">
+<header>
+<div class="brand"><div class="logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#05070d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10z"/></svg></div>Watch Night</div>
+<nav>
+<a class="link" href="#browse">Browse</a>
+<a class="link" href="#how">How it works</a>
+<button class="btn" type="button" id="askTop">Ask the concierge</button>
+</nav>
+</header>
+
+<section class="hero">
+<span class="pill">140 shows, films and specials · spoiler-free</span>
+<h1>Find tonight’s watch in under a minute.</h1>
+<p class="lead">Search by mood, filter by length and age rating, heart your favourites, then share the shortlist with friends or hand it to the concierge to plan the evening.</p>
+<div class="search">
+<div class="box">
+<label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search shows</label>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8da2cc" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+<input id="q" type="search" placeholder="Try “dark comedy”, “cosy”, “heist”…">
+</div>
+<a class="btn" href="#browse" style="min-height:54px;padding:0 26px;font-size:16px">Browse all</a>
+</div>
+</section>
+
+<section id="browse">
+<div class="chips" id="chips"></div>
+<div class="filters">
+<label for="rt">Age rating</label>
+<select id="rt"><option value="9">Any</option><option value="1">Family (U / PG)</option><option value="2">Up to 12</option><option value="3">Up to 15</option></select>
+<label for="ln" style="margin-left:8px">Length</label>
+<select id="ln"><option value="any">Any</option><option value="film">Films under 2 hours</option><option value="short">Episodes 30 min or less</option><option value="tiny">Episodes 15 min or less</option></select>
+<span class="count" id="resultCount"></span>
+</div>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty" hidden>No shows match those filters. Try loosening one.</div>
+<div class="more" id="moreWrap"><button class="btn ghost" type="button" id="more">Show more shows</button></div>
+</section>
+
+<section id="how" class="how">
+<h2>How Watch Night works</h2>
+<div class="steps">
+<div class="step"><b>01</b><h3>Browse and filter</h3><p>Search by mood or topic, then narrow by genre, age rating and how long you’ve got.</p></div>
+<div class="step"><b>02</b><h3>Heart your shortlist</h3><p>Tap the heart on anything that looks good. Your picks stay in the bar at the bottom.</p></div>
+<div class="step"><b>03</b><h3>Share or plan it</h3><p>Copy the link for friends, or open the concierge chat to plan the night around your picks.</p></div>
+</div>
+</section>
+<p class="credit">Poster images: this product uses the TMDB API but is not endorsed or certified by TMDB. All other tiles are original illustrations.</p>
+</div>
+
+<div class="bar"><div class="wrap">
+<strong id="pickCount">0 shortlisted</strong>
+<span class="names" id="pickNames">Tap the heart on a show to start your list.</span>
+<button class="btn ghost" type="button" id="copy">Copy link to share</button>
+<button class="btn" type="button" id="guide">Guide</button>
+</div></div>
+
+<div class="overlay" id="overlay">
+<aside class="panel" role="dialog" aria-label="Show details" id="panel"></aside>
+</div>
+</div>
+
+<script>
+const SHOWS = [
+['Hollow Bay','DC','Series','15','2 x 6 eps',28,'A coastal town’s funeral parlour owners get pulled into its strangest secrets.'],
+['The Undertaker’s Union','DC','Series','15','3 x 8 eps',30,'Morticians form a trade union in a deadpan workplace farce.'],
+['Dead Reckoning Dental','DC','Series','15','2 x 10 eps',24,'A mild-mannered dentist moonlights as a getaway driver.'],
+['Mild Disasters','DC','Series','12','4 x 8 eps',25,'One ordinary family where everything goes slightly wrong and hearts stay warm.'],
+['Grief Counsellors Anonymous','DC','Series','15','2 x 8 eps',30,'Counsellors who are bad at their own problems run a support group.'],
+['Parish Council of the Damned','DC','Series','15','3 x 6 eps',28,'A village council in the afterlife argues over parking and damnation.'],
+['Bureau of Minor Catastrophes','CM','Series','12','2 x 10 eps',27,'A government office handles disasters too small for anyone else.'],
+['Lucky Strike Landscaping','DC','Limited series','15','8 eps',32,'Two gardeners bury a problem in a client’s flowerbed and the hole keeps getting deeper.'],
+['Probate Party','DC','Limited series','15','6 eps',35,'Estranged siblings face nasty challenges in a creaking mansion to inherit.'],
+['Wake Up Call','DC','Film','15','Film',105,'A family funeral weekend unravels over wildly inconvenient last wishes.'],
+['Nine Lives Insurance','DC','Series','15','3 x 8 eps',26,'Claims adjusters investigate the world’s unluckiest customers.'],
+['Cold Open','DC','Series','18','2 x 8 eps',29,'A failing breakfast host keeps stumbling onto real crimes.'],
+['The Quiet Hour','TH','Limited series','15','8 eps',48,'Every resident loses an hour of memory each night and a newcomer asks why.'],
+['Glasshouse','TH','Series','18','2 x 10 eps',45,'An analyst spots someone selling secrets inside a tech giant.'],
+['Night Ferry','TH','Limited series','15','6 eps',52,'A passenger vanishes from an overnight ferry and nobody saw anything.'],
+['Cut Out','TH','Series','15','3 x 8 eps',44,'A witness-protection officer suspects a leak inside her own team.'],
+['Salt Road','TH','Limited series','15','5 eps',55,'A young customs officer is drawn into a smuggling network.'],
+['The Fifth Witness','TH','Series','15','2 x 8 eps',47,'A barrister’s case has four matching witnesses and one who disagrees.'],
+['Red Lantern Alley','TH','Series','18','10 eps',50,'A tired detective’s last case links every shady business on one street.'],
+['Paper Trail','TH','Limited series','12','6 eps',46,'A journalist finds archive documents someone wants hidden.'],
+['Deadline Tide','TH','Film','15','Film',118,'A rescue worker has one tide cycle to find a missing child.'],
+['Echo Chamber','TH','Series','15','2 x 8 eps',40,'A hostage negotiator’s own family life quietly falls apart.'],
+['Subzero','TH','Limited series','15','4 eps',58,'A storm cuts off a polar station and one crew member is not who they claim.'],
+['Parallax Detectives','TH','Series','12','3 x 10 eps',42,'Two mismatched detectives solve self-contained cases from opposite angles.'],
+['The Bakery on Marrow Lane','CO','Series','U','4 x 10 eps',30,'A neighbourhood bakery is the heart of a street of lovable regulars.'],
+['Second Spring','CO','Series','12','2 x 8 eps',34,'Retirees start a band, to their grown children’s horror.'],
+['Open Mic Tuesdays','CO','Series','12','3 x 8 eps',24,'Pub regulars try, and mostly fail, to become stand-ups.'],
+['Sunday League Dreams','CO','Series','12','3 x 10 eps',28,'An amateur football team chases a promotion nobody expects.'],
+['Home Again, Harriet','CO','Series','PG','2 x 6 eps',45,'A city lawyer runs her late aunt’s shop and rediscovers home.'],
+['The Lighthouse Inn','CO','Series','12','3 x 10 eps',42,'A lighthouse hotel welcomes guests with secrets of their own.'],
+['Dinner for Eleven','CO','Limited series','12','8 eps',30,'Eleven neighbours start a monthly dinner club. Awkward and delightful.'],
+['Gentle Giants Vet Clinic','CO','Series','PG','5 x 12 eps',30,'A rural vet practice cares for animals and the people who love them.'],
+['Postcards from Nowhere','CO','Limited series','U','6 eps',32,'A retired postman delivers old postcards to their intended recipients.'],
+['The Knitting Circle Conspiracy','CO','Series','12','2 x 6 eps',30,'A village knitting circle turns out to be a very good detective agency.'],
+['Orbit Seven','SF','Series','15','3 x 10 eps',48,'Seven strangers keep humanity’s last research programme alive in orbit.'],
+['The Long Dark Between','SF','Limited series','15','8 eps',55,'On a generation ship, a young engineer doubts the story of the journey.'],
+['Memory Harbour','SF','Series','15','2 x 8 eps',46,'A memory broker retrieves a memory its owner says never happened.'],
+['Static Bloom','SF','Limited series','15','6 eps',50,'A radio astronomer detects a signal from a garden in her own town.'],
+['Parallel Tuesday','SF','Limited series','12','8 eps',35,'An office worker keeps waking up in sillier versions of the same Tuesday.'],
+['Kepler Station Blues','SF','Series','12','3 x 8 eps',40,'A rundown refuelling stop’s crew face broken airlocks and paperwork.'],
+['Synthetic Summer','SF','Limited series','15','6 eps',44,'At a lakeside camp, teens wonder if a friend is entirely human.'],
+['Tidal Lock','SF','Series','15','2 x 10 eps',45,'On a planet of endless day and night, the border between them is moving.'],
+['Moonrise Recruits','SF','Series','PG','2 x 12 eps',25,'Teen cadets at a lunar academy save the base from one disaster after another.'],
+['The Archivist of Mars','SF','Film','12','Film',112,'The last archivist on Mars catalogues memories as a visitor arrives.'],
+['The Ember Crown','FA','Series','15','3 x 10 eps',55,'A kingdom’s fire-bound throne goes dark and rival houses scramble.'],
+['Witches of the Salt Marsh','FA','Series','15','2 x 8 eps',50,'Three women guard an old craft the nearby town would rather forget.'],
+['Dragonwatch Academy','FA','Series','PG','3 x 12 eps',30,'Young riders train small, sneezy dragons and get in over their heads.'],
+['The Gilded Hollow','FA','Limited series','15','8 eps',52,'A mortal translator enters a fae court where every compliment is a trap.'],
+['Moth and Lantern','FA','Animated','12','2 x 10 eps',24,'A moth and a lantern-keeper guide lost spirits through a forest of light.'],
+['Ravenmoor','FA','Series','15','2 x 8 eps',48,'A governess arrives at a decaying estate where the portraits seem to watch her.'],
+['The Last Cartographer','FA','Limited series','12','6 eps',58,'The last mapmaker charts a land that does not want to be found.'],
+['Quest for Mildred','FA','Series','PG','2 x 8 eps',24,'Heroes spend an entire quest searching for a wizard’s lost goat.'],
+['Letters After Midnight','RO','Limited series','12','8 eps',42,'Two strangers write late-night letters after a sorting-office mix-up.'],
+['Summer of Almost','RO','Series','12','2 x 8 eps',38,'Two friends keep almost admitting how they feel.'],
+['The Understudy','RO','Series','15','3 x 8 eps',45,'A theatre understudy gets one chance to shine as backstage politics heat up.'],
+['Rooftop Season','RO','Series','12','2 x 10 eps',35,'Neighbours share a rooftop garden and, slowly, their love lives.'],
+['Kintsugi Hearts','RO','Limited series','12','6 eps',40,'A ceramic restorer and a widowed chef rebuild around a shared workshop.'],
+['Second Chance Bistro','RO','Series','12','3 x 8 eps',38,'A disgraced chef takes over a struggling bistro and finds a better recipe for life.'],
+['Time Zone Lovers','RO','Series','12','2 x 8 eps',32,'Two remote workers fall for each other over video calls.'],
+['The Quiet Proposal','RO','Film','U','Film',98,'A shy baker’s perfect proposal goes comically sideways.'],
+['Autumn in Lisbon','RO','Limited series','12','6 eps',45,'A translator meets a local guide and a week of rain turns into something more.'],
+['Hotel Aurelia','RO','Series','15','3 x 10 eps',50,'Staff and guests of a 1930s grand hotel tangle in love and scandal.'],
+['The Ink Court','PD','Series','15','2 x 8 eps',56,'A pamphleteer’s words start to topple powerful men in a 17th-century city.'],
+['Iron and Silk','PD','Limited series','15','6 eps',58,'A seamstress and an industrialist’s son build a fashion empire.'],
+['Harbour Lights 1923','PD','Series','15','3 x 8 eps',52,'A dockside family builds a shipping business among rival gangs.'],
+['The Salt Merchant’s Daughter','PD','Limited series','12','8 eps',50,'A merchant’s daughter takes over her late father’s trading house.'],
+['Embers of the Republic','PD','Series','15','2 x 10 eps',57,'A young republic stumbles through its first decade of idealists and opportunists.'],
+['Bell Foundry','PD','Series','12','3 x 8 eps',50,'Foundry workers and owners cope with the changing early 1900s.'],
+['The Cartwright Dynasty','PD','Series','15','4 x 10 eps',52,'Four generations of a publishing family fight over the company.'],
+['Winter Quarters','PD','Limited series','15','6 eps',60,'A regiment stranded in a remote fort endures one brutal winter.'],
+['Deep Blue Atlas','DO','Documentary','PG','6 eps',50,'A journey through the oceans, from sunlit reefs to the deepest trenches.'],
+['The Making of Marlowe Studios','DO','Documentary','12','4 eps',45,'The rise and fall of a golden-age film studio.'],
+['Wild Edges','DO','Documentary','U','3 x 8 eps',45,'Wildlife stories from where land meets sea and forest meets desert.'],
+['Kitchen Tables','DO','Documentary','12','2 x 6 eps',35,'Each episode sits at a different family’s kitchen table and shares its signature dish.'],
+['Underground Cities','DO','Documentary','PG','5 eps',48,'The hidden tunnels, shelters and metros beneath the world’s biggest cities.'],
+['The Last Typewriter Shop','DO','Film','U','Film',62,'The final repair shop in a changing city and its devoted regulars.'],
+['Sound of the Street','DO','Documentary','12','2 x 6 eps',40,'Buskers and street performers around the world and the stories behind their music.'],
+['Little Big Farms','DO','Documentary','U','3 x 8 eps',28,'Small family farms through one working year.'],
+['Crumbs and Glory','RE','Reality','U','3 x 10 eps',55,'Amateur bakers face weekly challenges in a giant tent.'],
+['Hotel Takeover','RE','Reality','12','2 x 8 eps',45,'An expert rescues struggling hotels in a matter of days.'],
+['Chateau Rivals','RE','Reality','15','2 x 10 eps',48,'Teams renovate a crumbling French chateau while rivalries flare.'],
+['Island Pact','RE','Reality','15','3 x 12 eps',42,'Strangers on a remote island form alliances and vote each other out.'],
+['Rust to Rocket','RE','Reality','U','4 x 10 eps',40,'Mechanics restore wrecked vehicles into showpieces.'],
+['The Great Neighbour Swap','RE','Reality','12','2 x 8 eps',38,'Neighbours swap homes and routines for a week.'],
+['Runway Rookies','RE','Reality','12','2 x 10 eps',50,'Up-and-coming designers face weekly challenges before a finale show.'],
+['Flatmate Fiasco','RE','Reality','12','3 x 10 eps',28,'Strangers become housemates and take on silly weekly tasks.'],
+['Skyward Ronin','AN','Anime-style','15','2 x 12 eps',24,'A masterless swordsman protects travellers across a world of floating islands.'],
+['Neon Kitsune Academy','AN','Anime-style','12','3 x 12 eps',24,'At a school of spirit creatures, a new fox-spirit hides her powers.'],
+['Tide Singer','AN','Anime-style','PG','13 eps',24,'A girl whose songs calm the sea helps fishing villages through storms.'],
+['Clockwork Zero','AN','Anime-style','15','2 x 24 eps',24,'Pilots of giant clockwork machines defend the last walled city.'],
+['Moonlit Cafe Spirits','AN','Anime-style','PG','12 eps',23,'A night-only café serves tea to wandering spirits.'],
+['Blade of the Ninth Bell','AN','Anime-style','18','3 x 12 eps',24,'A bounty hunter bound to a cursed blade hunts demons.'],
+['Pip and the Paper Planet','KF','Kids','U','3 x 13 eps',11,'A curious little robot explores a world folded from paper.'],
+['The Midnight Museum','KF','Series','PG','2 x 10 eps',24,'Three kids find the museum’s exhibits come alive after closing.'],
+['Captain Crumb’s Kitchen','KF','Kids','U','4 x 12 eps',22,'A pirate captain learns new recipes at every port.'],
+['Starlight Scouts','KF','Series','PG','3 x 10 eps',26,'Scouts earn badges and stumble into mysteries.'],
+['Bramble Hill Detectives','KF','Series','PG','2 x 12 eps',25,'Two kids and a parrot solve small village mysteries.'],
+['Five-Minute Fables','KF','Short-form','U','3 x 20 eps',6,'Tiny animated fables, each with a gentle moral.'],
+['Pocket Sitcom','CM','Short-form','12','2 x 16 eps',12,'Three housemates and one very opinionated cat.'],
+['Bedtime Stories for Overthinkers','CM','Short-form','12','2 x 10 eps',15,'A soft-voiced narrator makes everyday worries feel smaller.'],
+['Game of Thrones','FA','Series','18','8 seasons, 73 eps',58,'Noble families fight for control of a continent while an ancient threat gathers in the far north.'],
+['Breaking Bad','TH','Series','18','5 seasons, 62 eps',47,'A struggling chemistry teacher turns to making drugs to secure his family’s future.'],
+['Better Call Saul','TH','Series','15','6 seasons, 63 eps',50,'A charming small-time lawyer keeps bending the rules while trying to make a name for himself.'],
+['The Sopranos','TH','Series','18','6 seasons, 86 eps',55,'A New Jersey crime boss juggles his family, his crew and therapy sessions.'],
+['The Wire','TH','Series','18','5 seasons, 60 eps',58,'Police, dealers, dockworkers and politicians in one American city.'],
+['Stranger Things','SF','Series','15','5 seasons',55,'In a small 1980s town, friends uncover experiments and a hidden dimension after one of them disappears.'],
+['The Office (US)','CO','Series','12','9 seasons, 201 eps',22,'A documentary crew follows the everyday chaos of a paper company branch.'],
+['Friends','CO','Series','12','10 seasons, 236 eps',22,'Six friends in New York share coffee, apartments and the ups and downs of love.'],
+['Succession','PD','Series','18','4 seasons, 39 eps',60,'The adult children of a media-empire patriarch compete for control of the company.'],
+['Black Mirror','SF','Anthology','15','Standalone episodes',60,'Self-contained stories about how technology could change people for the worse.'],
+['The Crown','PD','Series','12','6 seasons, 60 eps',55,'A decades-spanning look at the British royal family through each era.'],
+['Peaky Blinders','PD','Series','18','6 seasons, 36 eps',57,'A Birmingham gang family rises from the streets after the First World War.'],
+['Sherlock','TH','Series','15','4 seasons, 13 eps',90,'A modern retelling of the famous detective and his doctor friend solving cases.'],
+['The Last of Us','SF','Series','18','2 seasons',55,'Years after a fungal pandemic, a hardened survivor escorts a teenage girl across the country.'],
+['Squid Game','TH','Series','18','3 seasons',55,'Deeply indebted people compete in children’s games for a huge cash prize. Korean language.'],
+['Money Heist','TH','Series','15','5 parts',50,'A mastermind and his crew take over Spain’s national mint. Spanish language.'],
+['The Mandalorian','SF','Series','12','3 seasons',40,'A lone bounty hunter protects a mysterious little creature across the galaxy.'],
+['Ted Lasso','CO','Series','15','3 seasons',40,'An upbeat American coach manages an English football club and wins people over with kindness.'],
+['Chernobyl','PD','Limited series','15','5 eps',65,'A dramatisation of the 1986 nuclear disaster and the people who contained it.'],
+['The Bear','CM','Series','15','Multiple seasons',35,'A fine-dining chef runs his late brother’s chaotic sandwich shop in Chicago.'],
+['Attack on Titan','AN','Anime-style','18','4 seasons, 94 eps',24,'Humanity lives behind walls to survive giant man-eating creatures until the walls are breached.'],
+['Death Note','AN','Anime-style','15','37 eps',23,'A student finds a notebook that can eliminate anyone, and a genius detective hunts him.'],
+['Fullmetal Alchemist: Brotherhood','AN','Anime-style','12','64 eps',24,'Two brothers use alchemy to fix a terrible mistake and uncover a conspiracy.'],
+['Demon Slayer','AN','Anime-style','15','Multiple seasons',24,'A kind-hearted boy trains to become a demon slayer to protect his sister.'],
+['Jujutsu Kaisen','AN','Anime-style','15','Multiple seasons',24,'A teenager joins a school of sorcerers who fight dangerous curses.'],
+['One Piece','AN','Anime-style','12','1000+ eps',24,'A rubber-limbed young pirate and his crew sail in search of legendary treasure.'],
+['Naruto','AN','Anime-style','12','220 eps, plus 500 in Shippuden',23,'An outcast young ninja dreams of becoming the leader of his village.'],
+['My Hero Academia','AN','Anime-style','12','7 seasons',24,'In a world of superpowers, a boy born without one earns a place at an elite hero academy.'],
+['Cowboy Bebop','AN','Anime-style','15','26 eps',24,'Bounty hunters drift through the solar system chasing criminals and running from their pasts.'],
+['Steins;Gate','AN','Anime-style','15','24 eps',24,'A self-styled mad scientist and friends discover how to send messages to the past.'],
+['Hunter x Hunter','AN','Anime-style','15','148 eps',23,'A boy sets out to become an elite adventurer, hoping to find his missing father.'],
+['One-Punch Man','AN','Anime-style','15','2 seasons, 24 eps',24,'A hero who defeats any enemy with one punch is bored and looks for a worthy challenge.'],
+['Chainsaw Man','AN','Anime-style','18','12 eps',24,'A broke young man merges with a chainsaw devil and joins a devil-hunting agency.'],
+['Spy x Family','AN','Anime-style','12','Multiple seasons',24,'A spy builds a fake family, not knowing his daughter reads minds and his wife is an assassin.'],
+['Frieren: Beyond Journey’s End','AN','Anime-style','12','28 eps',24,'Long after her party’s victory, an elven mage sets out to understand her human companions.'],
+['Vinland Saga','AN','Anime-style','18','2 seasons, 48 eps',24,'A young Viking warrior seeks revenge and slowly questions what a meaningful life is.'],
+['Cyberpunk: Edgerunners','AN','Anime-style','18','10 eps',25,'A street kid in a high-tech city joins a crew of mercenaries pushing their bodies to the limit.'],
+['Spirited Away','AN','Film','PG','Film',125,'A girl wanders into a world of spirits and bathhouses and must free her parents.'],
+['Your Name','AN','Film','PG','Film',107,'Two teenagers who have never met begin mysteriously swapping bodies.'],
+['Princess Mononoke','AN','Film','12','Film',134,'A young warrior is caught between a forest’s ancient spirits and the humans consuming it.']
+];
+const MOTIFS = {
+moon:'M44 40a20 20 0 1 1-20-28 16 16 0 0 0 20 28z',
+lighthouse:'M26 54h12M28 54l2-26h4l2 26M29 28l3-8 3 8M26 20h12M18 24l6 2M46 24l-6 2',
+flame:'M32 8c4 10 14 14 14 28a14 14 0 0 1-28 0c0-8 5-10 6-18 4 3 6 6 8-10z',
+tooth:'M20 14c6-4 10 0 12 0s6-4 12 0c6 6 0 18-2 28-1 6-4 8-6 2-1-5-2-8-4-8s-3 3-4 8c-2 6-5 4-6-2-2-10-8-22-2-28z',
+skull:'M32 10c-12 0-18 8-18 18 0 6 3 10 8 12v8h20v-8c5-2 8-6 8-12 0-10-6-18-18-18zM26 30h.1M38 30h.1',
+magnifier:'M28 12a16 16 0 1 0 .1 0zM40 40l14 14',
+ship:'M8 40h48l-6 12H14zM32 40V14M32 16l14 20H32M32 22L20 36h12',
+planet:'M32 20a12 12 0 1 0 .1 0zM8 40c10 8 38-4 48-14',
+stars:'M32 8l5 15h15l-12 9 5 15-13-9-13 9 5-15-12-9h15z',
+heart:'M32 52S10 40 10 24c0-8 6-12 12-12 5 0 8 3 10 6 2-3 5-6 10-6 6 0 12 4 12 12 0 16-22 28-22 28z',
+cup:'M14 24h30v14a12 12 0 0 1-12 12h-6a12 12 0 0 1-12-12zM44 28h6a6 6 0 0 1 0 12h-6M22 10c-3 4 3 6 0 10M32 10c-3 4 3 6 0 10',
+crown:'M10 46h44M12 46l-2-24 14 12 8-18 8 18 14-12-2 24',
+castle:'M14 54V24h8v-8h6v8h8v-8h6v8h8v30zM28 54V40a4 4 0 0 1 8 0v14',
+camera:'M10 20h34v24H10zM44 28l12-6v20l-12-6',
+waves:'M6 22c6-6 12-6 18 0s12 6 18 0 12-6 16 0M6 34c6-6 12-6 18 0s12 6 18 0 12-6 16 0M6 46c6-6 12-6 18 0s12 6 18 0 12-6 16 0',
+mask:'M14 14h36v16c0 12-8 20-18 20S14 42 14 30zM24 26h.1M40 26h.1M24 38c4 4 12 4 16 0',
+leaf:'M12 52C12 28 28 12 52 12c0 24-16 40-40 40zM12 52L36 28',
+house:'M8 32L32 10l24 22M16 28v26h32V28M27 54V38h10v16',
+car:'M8 40l6-14h30l8 14v8H8zM18 52h.1M42 52h.1',
+robot:'M16 22h32v26H16zM32 22V12M28 12h8M24 32h.1M40 32h.1M26 42h12',
+sword:'M46 8h10v10L32 42 22 32zM24 34L12 46M16 50l-4-4M20 54l-4-4',
+eye:'M4 32C14 16 50 16 60 32 50 48 14 48 4 32zM32 26a6 6 0 1 0 .1 0',
+book:'M12 12h22a8 8 0 0 1 8 8v34a6 6 0 0 0-6-6H12zM52 12H42M52 12v36H42',
+mountain:'M4 52l20-32 10 16 8-10 18 26z',
+paw:'M32 36c-8 0-14 6-12 12s8 4 12 4 10 2 12-4-4-12-12-12zM16 28h.1M26 20h.1M38 20h.1M48 28h.1',
+bolt:'M36 6L14 36h14l-4 22 26-34H36z',
+mic:'M26 10h12v22a6 6 0 0 1-12 0zM16 30c0 10 7 16 16 16s16-6 16-16M32 46v10M24 56h16',
+plane:'M6 30L58 8 42 56 30 38zM30 38L58 8',
+clock:'M32 8a24 24 0 1 0 .1 0zM32 18v14l10 6',
+ghost:'M16 54V28a16 16 0 0 1 32 0v26l-8-6-8 6-8-6zM26 28h.1M38 28h.1',
+shield:'M32 6l22 8v16c0 14-10 22-22 28C20 52 10 44 10 30V14z',
+fish:'M6 32c10-14 30-14 40 0-10 14-30 14-40 0zM46 32l12-10v20zM20 30h.1',
+fork:'M18 8v18c0 4 4 6 6 6V56M24 8v18M30 8v18c0 4-4 6-6 6M46 8c-6 4-8 12-8 22h8v26',
+cap:'M4 24L32 10l28 14-28 14zM16 32v12c0 4 8 8 16 8s16-4 16-8V32',
+ring:'M32 22a18 18 0 1 0 .1 0zM26 14l6-8 6 8z',
+flask:'M26 8h12M28 8v18L14 52h36L36 26V8'
+};
+const DEFM = { DC:'ghost', TH:'magnifier', CO:'cup', SF:'stars', FA:'sword', RO:'heart', PD:'castle', DO:'waves', RE:'fork', AN:'bolt', KF:'paw', CM:'mask' };
+const OVR = {
+'Hollow Bay':'waves','The Undertaker’s Union':'skull','Dead Reckoning Dental':'tooth','Mild Disasters':'house','Grief Counsellors Anonymous':'cup','Bureau of Minor Catastrophes':'shield','Lucky Strike Landscaping':'leaf','Probate Party':'crown','Wake Up Call':'clock','Nine Lives Insurance':'paw','Cold Open':'mic','The Quiet Hour':'clock','Glasshouse':'eye','Night Ferry':'ship','Cut Out':'shield','Salt Road':'mountain','The Fifth Witness':'eye','Red Lantern Alley':'moon','Paper Trail':'book','Deadline Tide':'waves','Echo Chamber':'mic','Subzero':'mountain','The Bakery on Marrow Lane':'cup','Open Mic Tuesdays':'mic','Sunday League Dreams':'stars','Home Again, Harriet':'house','The Lighthouse Inn':'lighthouse','Dinner for Eleven':'fork','Gentle Giants Vet Clinic':'paw','Postcards from Nowhere':'plane','The Knitting Circle Conspiracy':'magnifier','Orbit Seven':'planet','Memory Harbour':'clock','Static Bloom':'leaf','Parallel Tuesday':'clock','Kepler Station Blues':'planet','Synthetic Summer':'robot','Tidal Lock':'moon','Moonrise Recruits':'moon','The Archivist of Mars':'book','The Ember Crown':'crown','Witches of the Salt Marsh':'moon','Dragonwatch Academy':'flame','The Gilded Hollow':'crown','Moth and Lantern':'moon','Ravenmoor':'ghost','The Last Cartographer':'mountain','Letters After Midnight':'plane','The Understudy':'mask','Rooftop Season':'leaf','Second Chance Bistro':'fork','Time Zone Lovers':'clock','The Quiet Proposal':'ring','Autumn in Lisbon':'leaf','Hotel Aurelia':'house','The Ink Court':'book','Harbour Lights 1923':'ship','The Salt Merchant’s Daughter':'ship','Winter Quarters':'mountain','The Cartwright Dynasty':'book','Deep Blue Atlas':'fish','The Making of Marlowe Studios':'camera','Wild Edges':'leaf','Kitchen Tables':'fork','Underground Cities':'mountain','The Last Typewriter Shop':'book','Sound of the Street':'mic','Little Big Farms':'leaf','Hotel Takeover':'house','Chateau Rivals':'castle','Island Pact':'waves','Rust to Rocket':'car','The Great Neighbour Swap':'house','Runway Rookies':'stars','Flatmate Fiasco':'house','Skyward Ronin':'sword','Neon Kitsune Academy':'moon','Tide Singer':'waves','Clockwork Zero':'robot','Moonlit Cafe Spirits':'cup','Blade of the Ninth Bell':'sword','Pip and the Paper Planet':'robot','The Midnight Museum':'clock','Captain Crumb’s Kitchen':'ship','Starlight Scouts':'stars','Bramble Hill Detectives':'magnifier','Five-Minute Fables':'book','Pocket Sitcom':'paw','Bedtime Stories for Overthinkers':'moon',
+'Game of Thrones':'crown','Breaking Bad':'flask','Better Call Saul':'shield','The Sopranos':'car','The Wire':'eye','Stranger Things':'stars','The Office (US)':'cup','Friends':'cup','Succession':'crown','Black Mirror':'eye','The Crown':'crown','Peaky Blinders':'cap','Sherlock':'magnifier','The Last of Us':'leaf','Squid Game':'shield','Money Heist':'mask','The Mandalorian':'shield','Ted Lasso':'stars','Chernobyl':'bolt','The Bear':'fork','Attack on Titan':'castle','Death Note':'book','Fullmetal Alchemist: Brotherhood':'flame','Demon Slayer':'sword','Jujutsu Kaisen':'eye','One Piece':'ship','Naruto':'bolt','My Hero Academia':'bolt','Cowboy Bebop':'planet','Steins;Gate':'clock','Hunter x Hunter':'mountain','One-Punch Man':'bolt','Chainsaw Man':'skull','Spy x Family':'eye','Frieren: Beyond Journey’s End':'sword','Vinland Saga':'ship','Cyberpunk: Edgerunners':'robot','Spirited Away':'moon','Your Name':'stars','Princess Mononoke':'leaf'
+};
+const POSTERS = {'Game of Thrones':'/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg','Breaking Bad':'/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg','Better Call Saul':'/fC2HDm5t0kHl7mTm7jxMR31b7by.jpg','The Sopranos':'/rTc7ZXdroqjkKivFPvCPX0Ru7uw.jpg','The Wire':'/4lbclFySvugI51fwsyxBTOm4DqK.jpg','Stranger Things':'/uOOtwVbSr4QDjAGIifLDwpb2Pdl.jpg','The Office (US)':'/dg9e5fPRRId8PoBE0F6jl5y85Eu.jpg','Friends':'/2koX1xLkpTQM4IZebYvKysFW1Nh.jpg','Succession':'/z0XiwdrCQ9yVIr4O0pxzaAYRxdW.jpg','Black Mirror':'/seN6rRfN0I6n8iDXjlSMk1QjNcq.jpg','The Crown':'/1M876KPjulVwppEpldhdc8V4o68.jpg','Peaky Blinders':'/vUUqzWa2LnHIVqkaKVlVGkVcZIW.jpg','Sherlock':'/7WTsnHkbA0FaG6R9twfFde0I9hl.jpg','The Last of Us':'/dmo6TYuuJgaYinXBPjrgG9mB5od.jpg','Squid Game':'/1QdXdRYfktUSONkl1oD5gc6Be0s.jpg','Money Heist':'/reEMJA1uzscCbkpeRJeTT2bjqUp.jpg','The Mandalorian':'/sWgBv7LV2PRoQgkxwlibdGXKz1S.jpg','Ted Lasso':'/uRHsiw1wLxPHFXkkv4Ix1s0O6f4.jpg','Chernobyl':'/hlLXt2tOPT6RRnjiUmoxyG1LTFi.jpg','The Bear':'/eKfVzzEazSIjJMrw9ADa2x8ksLz.jpg','Attack on Titan':'/hTP1DtLGFamjfu8WqjnuQdP1n4i.jpg','Death Note':'/tCZFfYTIwrR7n94J6G14Y4hAFU6.jpg','Fullmetal Alchemist: Brotherhood':'/5ZFUEOULaVml7pQuXxhpR2SmVUw.jpg','Demon Slayer':'/fWVSwgjpT2D78VUh6X8UBd2rorW.jpg','Jujutsu Kaisen':'/fHpKWq9ayzSk8nSwqRuaAUemRKh.jpg','One Piece':'/dB4EDhre2dsC2kxYDavyKWqLQwi.jpg','Naruto':'/xppeysfvDKVx775MFuH8Z9BlpMk.jpg','My Hero Academia':'/phuYuzqWW9ru8EA3HVjE9W2Rr3M.jpg','Cowboy Bebop':'/xDiXDfZwC6XYC6fxHI1jl3A3Ill.jpg','Steins;Gate':'/96R4bV7dB8ramaWceNKsxvJgCUd.jpg','Hunter x Hunter':'/i2EEr2uBvRlAwJ8d8zTG2Y19mIa.jpg','One-Punch Man':'/dT10AxJIXVvRwFAew4tt2RhzJrD.jpg','Chainsaw Man':'/npdB6eFzizki0WaZ1OvKcJrWe97.jpg','Spy x Family':'/7NAvPYPAu7MeHwP8E9sn81PqsRh.jpg','Frieren: Beyond Journey’s End':'/dqZENchTd7lp5zht7BdlqM7RBhD.jpg','Vinland Saga':'/vUHlpA5c1NXkds59reY3HMb4Abs.jpg','Cyberpunk: Edgerunners':'/v3JuB15WybKmxDeT1hWdK3j6eSJ.jpg','Spirited Away':'/jUo8cNmU400WtZiJss45HNXlQ2e.jpg','Your Name':'/vfJFJPepRKapMd5G2ro7klIRysq.jpg','Princess Mononoke':'/cMYCDADoLKLbB83g4WnJegaZimC.jpg'};
+
+const CATS = [['ALL','All'],['DC','Dark comedy'],['TH','Thriller and crime'],['CO','Cosy and feel-good'],['SF','Sci-fi'],['FA','Fantasy'],['RO','Romance'],['PD','Period drama'],['DO','Documentary'],['RE','Reality'],['AN','Anime-style'],['KF','Family and kids'],['CM','Comedy']];
+const CATN = {}; CATS.forEach((c) => { CATN[c[0]] = c[1]; });
+const RANK = { U:0, PG:1, '12':2, '15':3, '18':4 };
+const IMGBASE = 'https://image.tmdb.org/t/p/w342';
+const st = { q:'', cat:'ALL', rt:'9', ln:'any', limit:24, picks:{}, sel:null };
+
+const $ = (id) => document.getElementById(id);
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hashOf = (t) => { let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 997; return h; };
+const motifOf = (s) => MOTIFS[OVR[s[0]] || DEFM[s[1]]];
+const gradient = (s) => { const a = 198 + (hashOf(s[0]) % 36); return 'radial-gradient(circle at 78% 30%,hsla(' + (a + 15) + ',90%,60%,.35),transparent 55%),linear-gradient(150deg,hsl(' + a + ',78%,36%) 0%,hsl(' + (a + 12) + ',72%,13%) 100%)'; };
+const icon = (s, size, cls) => '<svg class="ico ' + cls + '" width="' + size + '" height="' + size + '" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + motifOf(s) + '"/></svg>';
+const runtime = (s) => s[2] === 'Film' ? s[5] + ' min film' : s[4] + ' · ' + s[5] + ' min per episode';
+const heartSvg = (on) => '<svg width="22" height="22" viewBox="0 0 24 24" fill="' + (on ? '#5b9bff' : 'none') + '" stroke="' + (on ? '#5b9bff' : '#fff') + '" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 5 6.3 5c2 0 3.7 1.1 5.7 3.2C14 6.1 15.7 5 17.700 5 21 5 23.100 8.300 21.600 11.800 19.500 16.400 12 21 12 21z"/></svg>';
+
+function pass(s) {
+  if (st.cat !== 'ALL' && s[1] !== st.cat) return false;
+  if (st.rt !== '9' && RANK[s[3]] > parseInt(st.rt, 10)) return false;
+  if (st.ln === 'film' && !(s[2] === 'Film' && s[5] <= 120)) return false;
+  if (st.ln === 'short' && (s[2] === 'Film' || s[5] > 30)) return false;
+  if (st.ln === 'tiny' && (s[2] === 'Film' || s[5] > 15)) return false;
+  const q = st.q.toLowerCase().trim();
+  if (q && (s[0] + ' ' + s[2] + ' ' + CATN[s[1]] + ' ' + s[6]).toLowerCase().indexOf(q) < 0) return false;
+  return true;
+}
+
+function posterBlock(s, big) {
+  const p = POSTERS[s[0]];
+  if (p) return '<img src="' + IMGBASE + p + '" alt="" loading="lazy" onerror="this.parentNode.classList.add(\'nopic\');this.remove()"><span class="shade"></span>';
+  return '';
+}
+
+function render() {
+  $('chips').innerHTML = CATS.map((c) => '<button type="button" class="chip' + (st.cat === c[0] ? ' on' : '') + '" data-cat="' + c[0] + '" aria-pressed="' + (st.cat === c[0]) + '">' + c[1] + '</button>').join('');
+  const list = SHOWS.filter(pass);
+  $('resultCount').textContent = list.length + (list.length === 1 ? ' title' : ' titles');
+  $('grid').innerHTML = list.slice(0, st.limit).map((s) => {
+    const picked = !!st.picks[s[0]];
+    const hasPoster = !!POSTERS[s[0]];
+    return '<article class="card">' +
+      '<button type="button" class="poster" data-open="' + esc(s[0]) + '" aria-label="View details for ' + esc(s[0]) + '" style="' + 'background:' + gradient(s) + '">' +
+      posterBlock(s) + icon(s, 84, hasPoster ? 'hid' : '') +
+      '<span class="rating">' + s[3] + '</span><span class="ptitle' + (hasPoster ? ' wide' : '') + '">' + esc(s[0]) + '</span></button>' +
+      '<button type="button" class="heart" data-pick="' + esc(s[0]) + '" aria-pressed="' + picked + '" aria-label="' + (picked ? 'Remove from shortlist: ' : 'Add to shortlist: ') + esc(s[0]) + '">' + heartSvg(picked) + '</button>' +
+      '<div class="body"><div class="meta">' + esc(s[2]) + ' · ' + esc(CATN[s[1]]) + '</div><div class="desc">' + esc(s[6]) + '</div><div class="rt">' + esc(runtime(s)) + '</div></div></article>';
+  }).join('');
+  $('empty').hidden = list.length > 0;
+  $('moreWrap').style.display = list.length > st.limit ? 'flex' : 'none';
+  const names = Object.keys(st.picks);
+  $('pickCount').textContent = names.length + ' shortlisted';
+  $('pickNames').textContent = names.length ? names.join(', ') : 'Tap the heart on a show to start your list.';
+  renderPanel();
+}
+
+function renderPanel() {
+  const s = SHOWS.find((x) => x[0] === st.sel);
+  $('overlay').classList.toggle('show', !!s);
+  if (!s) { $('panel').innerHTML = ''; return; }
+  const picked = !!st.picks[s[0]];
+  const hasPoster = !!POSTERS[s[0]];
+  $('panel').innerHTML =
+    '<div class="phead" style="' + 'background:' + gradient(s) + '">' +
+    '<button type="button" class="pclose" data-close="1" aria-label="Close details"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>' +
+    posterBlock(s) + icon(s, 120, hasPoster ? 'hid' : '') + '<h2>' + esc(s[0]) + '</h2></div>' +
+    '<div class="pbody"><div class="tags"><span><b>' + s[3] + '</b></span><span>' + esc(s[2]) + '</span><span>' + esc(CATN[s[1]]) + '</span></div>' +
+    '<p>' + esc(s[6]) + '</p><div class="runtime">' + esc(runtime(s)) + '</div>' +
+    '<button type="button" class="btn" data-pick="' + esc(s[0]) + '" aria-pressed="' + picked + '">' + (picked ? 'Remove from shortlist' : 'Add to shortlist') + '</button></div>';
+}
+
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-cat],[data-open],[data-pick],[data-close]');
+  if (t) {
+    if (t.dataset.cat) { st.cat = t.dataset.cat; st.limit = 24; }
+    if (t.dataset.open) { st.sel = t.dataset.open; }
+    if (t.dataset.pick) { const k = t.dataset.pick; if (st.picks[k]) delete st.picks[k]; else st.picks[k] = 1; }
+    if (t.dataset.close) { st.sel = null; }
+    render();
+    return;
+  }
+  if (e.target === $('overlay')) { st.sel = null; render(); }
+});
+$('q').addEventListener('input', (e) => { st.q = e.target.value; st.limit = 24; render(); });
+$('rt').addEventListener('change', (e) => { st.rt = e.target.value; st.limit = 24; render(); });
+$('ln').addEventListener('change', (e) => { st.ln = e.target.value; st.limit = 24; render(); });
+$('more').addEventListener('click', () => { st.limit += 24; render(); });
+$('copy').addEventListener('click', () => {
+  try { navigator.clipboard.writeText(window.location.href); } catch (err) {}
+  $('copy').textContent = 'Link copied';
+  setTimeout(() => { $('copy').textContent = 'Copy link to share'; }, 2000);
+});
+
+// Cognigy Webchat (v3 endpoint)
+const CONFIG_URL = 'https://cognigy-endpoint-na1.nicecxone.com/7148b46a36f48c9549d877d0f3acf0af151debc8bff8c11aef5541614a6fbe1d';
+function openChat() {
+  if (window.cognigyWebchat) { window.cognigyWebchat.open({ configUrl: CONFIG_URL }); }
+}
+$('askTop').addEventListener('click', openChat);
+$('guide').addEventListener('click', openChat);
+
+render();
+</script>
+
+<script src="https://github.com/Cognigy/Webchat/releases/latest/download/webchat.js"></script>
+<script>
+if (window.cognigyWebchat) { window.cognigyWebchat.open({ configUrl: "https://cognigy-endpoint-na1.nicecxone.com/7148b46a36f48c9549d877d0f3acf0af151debc8bff8c11aef5541614a6fbe1d" }); }
+</script>
+</body>
+</html>
