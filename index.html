@@ -93,7 +93,7 @@ h1{margin:0;font-family:Sora,sans-serif;font-weight:700;font-size:clamp(36px,6vw
 </header>
 
 <section class="hero">
-<span class="pill">140 shows, films and specials · spoiler-free</span>
+<span class="pill">40 real shows, films and anime · spoiler-free</span>
 <h1>Find tonight’s watch in under a minute.</h1>
 <p class="lead">Search by mood, filter by length and age rating, heart your favourites, then share the shortlist with friends or hand it to the concierge to plan the evening.</p>
 <div class="search">
@@ -128,7 +128,7 @@ h1{margin:0;font-family:Sora,sans-serif;font-weight:700;font-size:clamp(36px,6vw
 <div class="step"><b>03</b><h3>Share or plan it</h3><p>Copy the link for friends, or open the concierge chat to plan the night around your picks.</p></div>
 </div>
 </section>
-<p class="credit">Poster images: this product uses the TMDB API but is not endorsed or certified by TMDB. All other tiles are original illustrations.</p>
+<p class="credit">Poster images: this product uses the TMDB API but is not endorsed or certified by TMDB. </p>
 </div>
 
 <div class="bar"><div class="wrap">
@@ -331,6 +331,7 @@ const OVR = {
 };
 const POSTERS = {'Game of Thrones':'/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg','Breaking Bad':'/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg','Better Call Saul':'/fC2HDm5t0kHl7mTm7jxMR31b7by.jpg','The Sopranos':'/rTc7ZXdroqjkKivFPvCPX0Ru7uw.jpg','The Wire':'/4lbclFySvugI51fwsyxBTOm4DqK.jpg','Stranger Things':'/uOOtwVbSr4QDjAGIifLDwpb2Pdl.jpg','The Office (US)':'/dg9e5fPRRId8PoBE0F6jl5y85Eu.jpg','Friends':'/2koX1xLkpTQM4IZebYvKysFW1Nh.jpg','Succession':'/z0XiwdrCQ9yVIr4O0pxzaAYRxdW.jpg','Black Mirror':'/seN6rRfN0I6n8iDXjlSMk1QjNcq.jpg','The Crown':'/1M876KPjulVwppEpldhdc8V4o68.jpg','Peaky Blinders':'/vUUqzWa2LnHIVqkaKVlVGkVcZIW.jpg','Sherlock':'/7WTsnHkbA0FaG6R9twfFde0I9hl.jpg','The Last of Us':'/dmo6TYuuJgaYinXBPjrgG9mB5od.jpg','Squid Game':'/1QdXdRYfktUSONkl1oD5gc6Be0s.jpg','Money Heist':'/reEMJA1uzscCbkpeRJeTT2bjqUp.jpg','The Mandalorian':'/sWgBv7LV2PRoQgkxwlibdGXKz1S.jpg','Ted Lasso':'/uRHsiw1wLxPHFXkkv4Ix1s0O6f4.jpg','Chernobyl':'/hlLXt2tOPT6RRnjiUmoxyG1LTFi.jpg','The Bear':'/eKfVzzEazSIjJMrw9ADa2x8ksLz.jpg','Attack on Titan':'/hTP1DtLGFamjfu8WqjnuQdP1n4i.jpg','Death Note':'/tCZFfYTIwrR7n94J6G14Y4hAFU6.jpg','Fullmetal Alchemist: Brotherhood':'/5ZFUEOULaVml7pQuXxhpR2SmVUw.jpg','Demon Slayer':'/fWVSwgjpT2D78VUh6X8UBd2rorW.jpg','Jujutsu Kaisen':'/fHpKWq9ayzSk8nSwqRuaAUemRKh.jpg','One Piece':'/dB4EDhre2dsC2kxYDavyKWqLQwi.jpg','Naruto':'/xppeysfvDKVx775MFuH8Z9BlpMk.jpg','My Hero Academia':'/phuYuzqWW9ru8EA3HVjE9W2Rr3M.jpg','Cowboy Bebop':'/xDiXDfZwC6XYC6fxHI1jl3A3Ill.jpg','Steins;Gate':'/96R4bV7dB8ramaWceNKsxvJgCUd.jpg','Hunter x Hunter':'/i2EEr2uBvRlAwJ8d8zTG2Y19mIa.jpg','One-Punch Man':'/dT10AxJIXVvRwFAew4tt2RhzJrD.jpg','Chainsaw Man':'/npdB6eFzizki0WaZ1OvKcJrWe97.jpg','Spy x Family':'/7NAvPYPAu7MeHwP8E9sn81PqsRh.jpg','Frieren: Beyond Journey’s End':'/dqZENchTd7lp5zht7BdlqM7RBhD.jpg','Vinland Saga':'/vUHlpA5c1NXkds59reY3HMb4Abs.jpg','Cyberpunk: Edgerunners':'/v3JuB15WybKmxDeT1hWdK3j6eSJ.jpg','Spirited Away':'/jUo8cNmU400WtZiJss45HNXlQ2e.jpg','Your Name':'/vfJFJPepRKapMd5G2ro7klIRysq.jpg','Princess Mononoke':'/cMYCDADoLKLbB83g4WnJegaZimC.jpg'};
 
+const REAL = SHOWS.filter((s) => POSTERS[s[0]]);
 const CATS = [['ALL','All'],['DC','Dark comedy'],['TH','Thriller and crime'],['CO','Cosy and feel-good'],['SF','Sci-fi'],['FA','Fantasy'],['RO','Romance'],['PD','Period drama'],['DO','Documentary'],['RE','Reality'],['AN','Anime-style'],['KF','Family and kids'],['CM','Comedy']];
 const CATN = {}; CATS.forEach((c) => { CATN[c[0]] = c[1]; });
 const RANK = { U:0, PG:1, '12':2, '15':3, '18':4 };
@@ -346,6 +347,7 @@ const icon = (s, size, cls) => '<svg class="ico ' + cls + '" width="' + size + '
 const runtime = (s) => s[2] === 'Film' ? s[5] + ' min film' : s[4] + ' · ' + s[5] + ' min per episode';
 const heartSvg = (on) => '<svg width="22" height="22" viewBox="0 0 24 24" fill="' + (on ? '#5b9bff' : 'none') + '" stroke="' + (on ? '#5b9bff' : '#fff') + '" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 5 6.3 5c2 0 3.7 1.1 5.7 3.2C14 6.1 15.7 5 17.700 5 21 5 23.100 8.300 21.600 11.800 19.500 16.400 12 21 12 21z"/></svg>';
 
+CATS.splice(0,CATS.length,...CATS.filter((c) => c[0]==='ALL' || REAL.some((s) => s[1]===c[0])));
 function pass(s) {
   if (st.cat !== 'ALL' && s[1] !== st.cat) return false;
   if (st.rt !== '9' && RANK[s[3]] > parseInt(st.rt, 10)) return false;
@@ -365,7 +367,7 @@ function posterBlock(s, big) {
 
 function render() {
   $('chips').innerHTML = CATS.map((c) => '<button type="button" class="chip' + (st.cat === c[0] ? ' on' : '') + '" data-cat="' + c[0] + '" aria-pressed="' + (st.cat === c[0]) + '">' + c[1] + '</button>').join('');
-  const list = SHOWS.filter(pass);
+  const list = REAL.filter(pass);
   $('resultCount').textContent = list.length + (list.length === 1 ? ' title' : ' titles');
   $('grid').innerHTML = list.slice(0, st.limit).map((s) => {
     const picked = !!st.picks[s[0]];
@@ -386,7 +388,7 @@ function render() {
 }
 
 function renderPanel() {
-  const s = SHOWS.find((x) => x[0] === st.sel);
+  const s = REAL.find((x) => x[0] === st.sel);
   $('overlay').classList.toggle('show', !!s);
   if (!s) { $('panel').innerHTML = ''; return; }
   const picked = !!st.picks[s[0]];
