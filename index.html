@@ -92,6 +92,18 @@ h1{margin:0;font-family:Sora,sans-serif;font-weight:700;font-size:clamp(36px,6vw
 .jbox .shared{margin-top:16px;padding-top:14px;border-top:1px solid #16213d;font-size:13px;color:#9fb0d0;display:none}
 .jbox .shared.on{display:block}
 .jbox .shared button{margin-top:8px;min-height:40px;font-size:14px}
+
+.cue{display:inline-flex;align-items:center;gap:10px}
+.cue-mascot{width:62px;height:62px;flex:none;overflow:visible;cursor:pointer;animation:cueBob 3.2s ease-in-out infinite}
+.cue-mascot .ant{transform-box:fill-box;transform-origin:50% 100%;animation:cueWiggle 2.6s ease-in-out infinite}
+.cue-mascot .ant.r{animation-delay:.35s}
+.cue-mascot .eye{transform-box:fill-box;transform-origin:50% 50%;animation:cueBlink 4.2s infinite}
+.cue-mascot .spark{transform-box:fill-box;transform-origin:50% 50%;animation:cueTwinkle 2.2s ease-in-out infinite}
+@keyframes cueBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes cueWiggle{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(7deg)}}
+@keyframes cueBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes cueTwinkle{0%,100%{opacity:.3;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){.cue-mascot,.cue-mascot .ant,.cue-mascot .eye,.cue-mascot .spark{animation:none}}
 </style>
 </head>
 <body>
@@ -103,7 +115,29 @@ h1{margin:0;font-family:Sora,sans-serif;font-weight:700;font-size:clamp(36px,6vw
 <a class="link" href="#browse">Browse</a>
 <a class="link" href="#how">How it works</a>
 <button class="btn ghost" type="button" id="joinTop">Join watch party</button>
+<span class="cue">
+<svg class="cue-mascot" id="cueMascot" viewBox="0 0 160 170" aria-hidden="true" focusable="false">
+<g class="spark" fill="#fbbf24"><path d="M10 52l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></g>
+<g class="spark" fill="#fbbf24" style="animation-delay:1s"><path d="M150 100l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>
+<g class="ant" stroke="#05070d" stroke-width="5" stroke-linecap="round" fill="none"><path d="M66 38L52 14"/></g>
+<g class="ant r" stroke="#05070d" stroke-width="5" stroke-linecap="round" fill="none"><path d="M94 38L108 14"/></g>
+<circle cx="51" cy="11" r="7" fill="#fbbf24" stroke="#05070d" stroke-width="3"/>
+<circle cx="109" cy="11" r="7" fill="#fbbf24" stroke="#05070d" stroke-width="3"/>
+<g stroke="#05070d" stroke-width="5" stroke-linecap="round"><path d="M62 124L58 142"/><path d="M98 124L102 142"/></g>
+<ellipse cx="56" cy="147" rx="14" ry="7" fill="#fbbf24" stroke="#05070d" stroke-width="3"/>
+<ellipse cx="104" cy="147" rx="14" ry="7" fill="#fbbf24" stroke="#05070d" stroke-width="3"/>
+<rect x="22" y="34" width="116" height="94" rx="24" fill="#fff" stroke="#05070d" stroke-width="5"/>
+<rect x="32" y="44" width="96" height="74" rx="17" fill="#0b1224"/>
+<path d="M40 62Q42 53 52 52" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".5"/>
+<g class="eye"><ellipse cx="62" cy="76" rx="10" ry="12" fill="#fff"/><circle cx="65" cy="78" r="5" fill="#05070d"/></g>
+<g class="eye"><ellipse cx="98" cy="76" rx="10" ry="12" fill="#fff"/><circle cx="101" cy="78" r="5" fill="#05070d"/></g>
+<ellipse cx="46" cy="94" rx="6" ry="4" fill="#f472b6" opacity=".75"/>
+<ellipse cx="114" cy="94" rx="6" ry="4" fill="#f472b6" opacity=".75"/>
+<path d="M75 86L75 100L88 93Z" fill="#fbbf24" stroke="#fbbf24" stroke-width="3" stroke-linejoin="round"/>
+<path d="M70 106Q80 115 91 106" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>
+</svg>
 <button class="btn" type="button" id="photoTop">Upload a photo and let Cue pick for you</button>
+</span>
 
 </nav>
 </header>
@@ -535,6 +569,8 @@ function sendToChat(text){
 $('photoTop').addEventListener('click', function(){
   sendToChat("I only want show recommendations from a photo, no party please.");
 });
+
+$('cueMascot').addEventListener('click', function(){ $('photoTop').click(); });
 
 render();
 </script>
