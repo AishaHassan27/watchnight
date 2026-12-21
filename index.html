@@ -103,7 +103,8 @@ h1{margin:0;font-family:Sora,sans-serif;font-weight:700;font-size:clamp(36px,6vw
 <a class="link" href="#browse">Browse</a>
 <a class="link" href="#how">How it works</a>
 <button class="btn ghost" type="button" id="joinTop">Join watch party</button>
-<button class="btn" type="button" id="askTop">Ask the concierge</button>
+<button class="btn" type="button" id="photoTop">Upload a photo and let Cue pick for you</button>
+
 </nav>
 </header>
 
@@ -472,7 +473,6 @@ function openChat() {
   if (window.cognigyWebchat && window.cognigyWebchat.open) { window.cognigyWebchat.open({ configUrl: CONFIG_URL }); }
   else if (typeof window.initWebchat === 'function') { window.initWebchat(CONFIG_URL); }
 }
-$('askTop').addEventListener('click', openChat);
 $('guide').addEventListener('click', openChat);
 
 // Join a watch party
@@ -520,6 +520,21 @@ $('jcopy').addEventListener('click', function(){
   if(pc && pn){ setTimeout(function(){ jJoin($('jn').value,$('jc').value); },1500); }
   else if(pc){ jOpen(); }
 })();
+
+// Photo-only recommendations (no party)
+function sendToChat(text){
+  var tries=0;
+  (function go(){
+    var w=window.__wcInstance;
+    if(w && typeof w.sendMessage==='function'){
+      try{ if(w.open){w.open();} w.sendMessage(text); }catch(e){}
+    } else if(tries++<40){ setTimeout(go,500); }
+    else { openChat(); }
+  })();
+}
+$('photoTop').addEventListener('click', function(){
+  sendToChat("I only want show recommendations from a photo, no party please.");
+});
 
 render();
 </script>
