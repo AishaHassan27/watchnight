@@ -78,6 +78,20 @@ h1{margin:0;font-family:Sora,sans-serif;font-weight:700;font-size:clamp(36px,6vw
 .pbody p{margin:0;font-size:16px;color:#d4def5}
 .runtime{padding:14px 16px;border-radius:12px;background:#0d1730;border:1px solid #16213d;color:#b7c4e0;font-size:14px}
 @media (prefers-reduced-motion: reduce){.card{transition:none}.card:hover{transform:none}}
+
+.jmask{position:fixed;inset:0;background:rgba(2,4,10,.7);display:none;align-items:center;justify-content:center;padding:18px;z-index:60}
+.jmask.on{display:flex}
+.jbox{width:100%;max-width:420px;background:#0a1020;border:1px solid #1f3a78;border-radius:20px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.jbox h2{margin:0 0 4px;font-family:Sora,sans-serif;font-size:22px}
+.jbox .sub{margin:0 0 18px;color:#9fb0d0;font-size:14px}
+.jbox label{display:block;font-size:13px;color:#9fb0d0;margin:0 0 5px}
+.jbox input{width:100%;height:48px;padding:0 14px;border-radius:12px;border:1px solid #243a6b;background:#0b1224;color:#e8eefc;font-size:16px;margin-bottom:12px}
+.jbox .err{color:#ff9a9a;font-size:13px;min-height:18px;margin:-4px 0 8px}
+.jbox .acts{display:flex;gap:10px;margin-top:4px}
+.jbox .acts .btn{flex:1}
+.jbox .shared{margin-top:16px;padding-top:14px;border-top:1px solid #16213d;font-size:13px;color:#9fb0d0;display:none}
+.jbox .shared.on{display:block}
+.jbox .shared button{margin-top:8px;min-height:40px;font-size:14px}
 </style>
 </head>
 <body>
@@ -88,6 +102,7 @@ h1{margin:0;font-family:Sora,sans-serif;font-weight:700;font-size:clamp(36px,6vw
 <nav>
 <a class="link" href="#browse">Browse</a>
 <a class="link" href="#how">How it works</a>
+<button class="btn ghost" type="button" id="joinTop">Join watch party</button>
 <button class="btn" type="button" id="askTop">Ask the concierge</button>
 </nav>
 </header>
@@ -139,7 +154,24 @@ h1{margin:0;font-family:Sora,sans-serif;font-weight:700;font-size:clamp(36px,6vw
 </div></div>
 
 <div class="overlay" id="overlay">
+
 <aside class="panel" role="dialog" aria-label="Show details" id="panel"></aside>
+</div>
+</div>
+
+<div class="jmask" id="jmask">
+<div class="jbox" role="dialog" aria-modal="true" aria-labelledby="jt">
+<h2 id="jt">Join a watch party</h2>
+<p class="sub">Enter your name and the party code. Everyone using the same code picks shows together, and the concierge narrows them down to one.</p>
+<form id="jform" autocomplete="off">
+<label for="jn">Your name</label>
+<input id="jn" maxlength="40" required placeholder="e.g. Aisha">
+<label for="jc">Party code</label>
+<input id="jc" maxlength="40" required placeholder="e.g. FRIDAY-7QX" style="text-transform:uppercase">
+<div class="err" id="jerr" role="alert"></div>
+<div class="acts"><button type="button" class="btn ghost" id="jcancel">Cancel</button><button type="submit" class="btn">Join party</button></div>
+</form>
+<div class="shared" id="jshared">You're in. Invite friends with this link, which fills in the party code for them.<br><button type="button" class="btn ghost" id="jcopy">Copy invite link</button></div>
 </div>
 </div>
 
@@ -443,6 +475,52 @@ function openChat() {
 $('askTop').addEventListener('click', openChat);
 $('guide').addEventListener('click', openChat);
 
+// Join a watch party
+function jClean(v){return String(v||'').trim();}
+function jOpen(){ $('jerr').textContent=''; $('jshared').classList.remove('on'); $('jmask').classList.add('on'); ($('jn').value?$('jc'):$('jn')).focus(); }
+function jClose(){ $('jmask').classList.remove('on'); }
+function jInvite(code){ var u=new URL(window.location.href); u.search=''; u.hash=''; u.searchParams.set('party',code); return u.toString(); }
+function jSend(name, code){
+  var text="I'm "+name+" and my party code is "+code;
+  var tries=0;
+  (function go(){
+    var w=window.__wcInstance;
+    if(w && typeof w.sendMessage==='function'){
+      try{ if(w.open){w.open();} w.sendMessage(text); }catch(e){}
+    } else if(tries++<40){ setTimeout(go,500); }
+    else { openChat(); }
+  })();
+}
+function jJoin(name, code){
+  name=jClean(name).slice(0,40);
+  code=jClean(code).toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,40);
+  if(!name){ $('jerr').textContent='Please enter your name.'; return false; }
+  if(!code){ $('jerr').textContent='Party code can use letters, numbers, - and _.'; return false; }
+  $('jc').value=code; $('jerr').textContent='';
+  $('jshared').classList.add('on');
+  $('jshared').dataset.link=jInvite(code);
+  jSend(name, code);
+  return true;
+}
+$('joinTop').addEventListener('click', jOpen);
+$('jcancel').addEventListener('click', jClose);
+$('jmask').addEventListener('click', function(e){ if(e.target===$('jmask')){ jClose(); } });
+document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ jClose(); } });
+$('jform').addEventListener('submit', function(e){ e.preventDefault(); if(jJoin($('jn').value,$('jc').value)){ setTimeout(jClose,1800); } });
+$('jcopy').addEventListener('click', function(){
+  try{ navigator.clipboard.writeText($('jshared').dataset.link||''); }catch(err){}
+  $('jcopy').textContent='Invite link copied';
+  setTimeout(function(){ $('jcopy').textContent='Copy invite link'; },2000);
+});
+(function(){
+  var q=new URLSearchParams(window.location.search);
+  var pc=q.get('party'), pn=q.get('name');
+  if(pc){ $('jc').value=jClean(pc).toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,40); }
+  if(pn){ $('jn').value=jClean(pn).slice(0,40); }
+  if(pc && pn){ setTimeout(function(){ jJoin($('jn').value,$('jc').value); },1500); }
+  else if(pc){ jOpen(); }
+})();
+
 render();
 </script>
 
@@ -451,9 +529,12 @@ render();
 (function () {
   var url = "https://cognigy-endpoint-na1.nicecxone.com/7148b46a36f48c9549d877d0f3acf0af151debc8bff8c11aef5541614a6fbe1d";
   if (window.cognigyWebchat && window.cognigyWebchat.open) {
-    window.cognigyWebchat.open({ configUrl: url });
+    var r1 = window.cognigyWebchat.open({ configUrl: url });
+    if (r1 && typeof r1.then === "function") { r1.then(function (w) { window.__wcInstance = w || window.cognigyWebchat; }); }
+    else { window.__wcInstance = window.cognigyWebchat; }
   } else if (typeof window.initWebchat === "function") {
-    window.initWebchat(url);
+    var r2 = window.initWebchat(url);
+    if (r2 && typeof r2.then === "function") { r2.then(function (w) { window.__wcInstance = w; }); }
   }
 })();
 </script>
