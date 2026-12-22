@@ -104,6 +104,11 @@ h1{margin:0;font-family:Sora,sans-serif;font-weight:700;font-size:clamp(36px,6vw
 @keyframes cueBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 @keyframes cueTwinkle{0%,100%{opacity:.3;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
 @media (prefers-reduced-motion: reduce){.cue-mascot,.cue-mascot .ant,.cue-mascot .eye,.cue-mascot .spark{animation:none}}
+
+/* Cognigy Webchat teaser bubble: the bubble background is white, but its text
+   inherited this page's near-white body colour, so it was unreadable.
+   Give the bubble its own dark text colour. */
+.webchat-teaser-message-bubble{color:#1a202c}
 </style>
 </head>
 <body>
